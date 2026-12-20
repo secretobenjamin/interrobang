@@ -1,0 +1,1218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Funciones Interrobang (n‽) y SubInterrobang (⸘n) — Benjamín Secreto</title>
+  <meta name="description" content="Nota de divulgación matemática y calculadora interactiva de las funciones Interrobang (n‽) y SubInterrobang (⸘n), creadas por Benjamín Secreto (9 años, Bahía Blanca, Argentina)." />
+  <style>
+    /* ==========================================================================
+       DESIGN TOKENS & RESET (Zero external dependencies for GitHub Pages)
+       ========================================================================== */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+
+      --navy: #0f172a;
+      --navy-soft: #334155;
+      --muted: #64748b;
+
+      --indigo: #3730a3;
+      --indigo-bg: #eef2ff;
+      --indigo-border: #c7d2fe;
+
+      --coral: #e11d48;
+      --coral-bg: #fff1f2;
+      --coral-border: #fecdd3;
+
+      --teal: #0f766e;
+      --teal-bg: #f0fdfa;
+      --teal-border: #99f6e4;
+
+      --radius: 14px;
+      --radius-sm: 8px;
+      --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+      --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-serif: Georgia, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      color: var(--navy);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       HEADER & HERO
+       ========================================================================== */
+    .topbar {
+      background-color: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(8px);
+    }
+
+    .topbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      color: var(--navy);
+      text-decoration: none;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--indigo), #1e1b4b);
+      color: #ffffff;
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      line-height: 1;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lang-toggle {
+      display: inline-flex;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.8rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 0.9rem;
+      padding: 10px 18px;
+      border-radius: 999px;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-primary {
+      background-color: var(--indigo);
+      color: #ffffff;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .btn-primary:hover {
+      background-color: #312e81;
+      box-shadow: var(--shadow-md);
+    }
+
+    .btn-sm {
+      padding: 7px 14px;
+      font-size: 0.82rem;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top right, #eef2ff 0%, #f8fafc 45%, #fff1f2 100%);
+      border-bottom: 1px solid var(--border);
+      padding: 48px 0 42px;
+    }
+
+    .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--indigo);
+      background-color: var(--indigo-bg);
+      border: 1px solid var(--indigo-border);
+      padding: 4px 12px;
+      border-radius: 999px;
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-size: clamp(1.85rem, 4vw, 2.75rem);
+      line-height: 1.15;
+      margin: 0 0 12px;
+      color: var(--navy);
+    }
+
+    .hero-meta {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy-soft);
+      margin: 0 0 14px;
+    }
+
+    .hero-desc {
+      max-width: 720px;
+      color: var(--navy-soft);
+      font-size: 1.03rem;
+      margin: 0 0 24px;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-outline {
+      background-color: var(--surface);
+      color: var(--navy);
+      border-color: var(--border-strong);
+    }
+
+    .btn-outline:hover {
+      background-color: var(--surface-alt);
+    }
+
+    /* ==========================================================================
+       SECTIONS & CARDS
+       ========================================================================== */
+    main {
+      padding: 36px 0 56px;
+    }
+
+    section {
+      margin-bottom: 40px;
+    }
+
+    .section-title {
+      font-family: var(--font-serif);
+      font-size: 1.45rem;
+      color: var(--navy);
+      margin: 0 0 8px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .section-subtitle {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+
+    @media (max-width: 760px) {
+      .grid-2 {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .card {
+      background-color: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .def-card-odd {
+      border-top: 4px solid var(--indigo);
+    }
+
+    .def-card-even {
+      border-top: 4px solid var(--teal);
+    }
+
+    .def-badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 3px 10px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .badge-odd {
+      background-color: var(--indigo-bg);
+      color: var(--indigo);
+    }
+
+    .badge-even {
+      background-color: var(--teal-bg);
+      color: var(--teal);
+    }
+
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 1.2rem;
+      color: var(--navy);
+    }
+
+    .formula-box {
+      font-family: var(--font-serif);
+      font-size: 1.25rem;
+      font-weight: 700;
+      text-align: center;
+      padding: 12px 14px;
+      margin: 14px 0;
+      border-radius: var(--radius-sm);
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--navy);
+    }
+
+    .examples-box {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: var(--navy-soft);
+      background-color: var(--bg);
+      border: 1px dashed var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      line-height: 1.7;
+    }
+
+    /* History callout */
+    .history-card {
+      background: linear-gradient(to right, var(--surface), #fffafb);
+      border-left: 4px solid var(--coral);
+    }
+
+    .history-layout {
+      display: flex;
+      gap: 20px;
+      align-items: flex-start;
+    }
+
+    .glyph-showcase {
+      flex-shrink: 0;
+      width: 72px;
+      height: 72px;
+      border-radius: 16px;
+      background-color: var(--coral-bg);
+      border: 1px solid var(--coral-border);
+      color: var(--coral);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-serif);
+      font-size: 2.5rem;
+      line-height: 1;
+    }
+
+    @media (max-width: 600px) {
+      .history-layout {
+        flex-direction: column;
+      }
+      .glyph-showcase {
+        width: 58px;
+        height: 58px;
+        font-size: 2rem;
+      }
+    }
+
+    /* Interactive calculator */
+    .calc-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding-bottom: 16px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .calc-label {
+      font-weight: 700;
+      font-size: 0.95rem;
+    }
+
+    .calc-input {
+      width: 90px;
+      padding: 9px 12px;
+      font-size: 1.05rem;
+      font-weight: 700;
+      border: 2px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      text-align: center;
+      color: var(--navy);
+      background-color: var(--surface);
+    }
+
+    .calc-input:focus {
+      outline: none;
+      border-color: var(--indigo);
+      box-shadow: 0 0 0 3px rgba(55, 48, 163, 0.14);
+    }
+
+    .calc-range {
+      flex: 1;
+      min-width: 160px;
+      accent-color: var(--indigo);
+      cursor: pointer;
+    }
+
+    .calc-results-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .calc-results-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .result-panel {
+      border-radius: var(--radius-sm);
+      padding: 16px;
+      border: 1px solid var(--border);
+    }
+
+    .result-odd {
+      background-color: var(--indigo-bg);
+      border-color: var(--indigo-border);
+    }
+
+    .result-even {
+      background-color: var(--teal-bg);
+      border-color: var(--teal-border);
+    }
+
+    .result-title {
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin: 0 0 6px;
+    }
+
+    .result-odd .result-title { color: var(--indigo); }
+    .result-even .result-title { color: var(--teal); }
+
+    .result-value {
+      font-family: var(--font-mono);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--navy);
+      word-break: break-all;
+      margin: 0 0 6px;
+    }
+
+    .result-steps {
+      font-family: var(--font-mono);
+      font-size: 0.83rem;
+      color: var(--navy-soft);
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .calc-extra {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 720px) {
+      .calc-extra {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .extra-box {
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 12px 16px;
+    }
+
+    .extra-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .extra-value {
+      font-family: var(--font-mono);
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--navy);
+      margin-top: 2px;
+      word-break: break-all;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.94rem;
+      min-width: 480px;
+    }
+
+    thead {
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    th, td {
+      padding: 11px 14px;
+      text-align: right;
+      border-bottom: 1px solid var(--border);
+    }
+
+    th:first-child, td:first-child {
+      text-align: center;
+      font-weight: 700;
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--bg);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-odd { color: var(--indigo); font-weight: 600; font-family: var(--font-mono); }
+    .col-even { color: var(--teal); font-weight: 600; font-family: var(--font-mono); }
+    .col-ratio { font-family: var(--font-mono); color: var(--navy-soft); }
+
+    /* SVG Chart */
+    .chart-card svg {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .chart-caption {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    /* Math Connections */
+    .conn-list {
+      margin: 0;
+      padding-left: 20px;
+      color: var(--navy-soft);
+    }
+
+    .conn-list li {
+      margin-bottom: 10px;
+    }
+
+    .inline-code {
+      font-family: var(--font-mono);
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      font-size: 0.9em;
+      color: var(--navy);
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--navy);
+      color: #e2e8f0;
+      padding: 36px 0;
+      font-size: 0.92rem;
+    }
+
+    .citation-box {
+      background-color: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      margin: 12px 0 18px;
+      font-family: var(--font-mono);
+      font-size: 0.85rem;
+      color: #f8fafc;
+      line-height: 1.55;
+      word-break: break-word;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #94a3b8;
+      font-size: 0.85rem;
+    }
+
+    .footer-link {
+      color: #a5b4fc;
+      text-decoration: underline;
+    }
+
+    .footer-link:hover {
+      color: #ffffff;
+    }
+
+    .copy-feedback {
+      font-size: 0.8rem;
+      color: #5eead4;
+      margin-left: 8px;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <!-- Sticky top bar with brand, ES/EN toggle, and quick Zenodo link -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-mark" aria-hidden="true">‽</span>
+        <span data-i18n="brandTitle">Interrobang &amp; SubInterrobang</span>
+      </a>
+      <div class="topbar-actions">
+        <div class="lang-toggle" role="group" aria-label="Language selector">
+          <button type="button" class="lang-btn active" id="btn-es" onclick="setLanguage('es')">ES</button>
+          <button type="button" class="lang-btn" id="btn-en" onclick="setLanguage('en')">EN</button>
+        </div>
+        <a
+          href="https://zenodo.org/records/25458506"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary btn-sm"
+          data-i18n="navZenodo"
+        >
+          Ver en Zenodo ↗
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div id="top" class="hero">
+    <div class="container">
+      <span class="kicker" data-i18n="heroKicker">Matemática Recreativa · Notación Juvenil</span>
+      <h1 data-i18n="heroTitle">Funciones Interrobang (n‽) y SubInterrobang (⸘n)</h1>
+      <p class="hero-meta" data-i18n="heroAuthor">
+        Benjamín Secreto · 9 años · Bahía Blanca, Argentina
+      </p>
+      <p class="hero-desc" data-i18n="heroDesc">
+        Dos notaciones matemáticas creadas por Benjamín Secreto —quien toca el violín y disfruta construir cosas en juegos— para expresar el producto de los primeros n números impares positivos y el producto de los primeros n números pares positivos.
+      </p>
+      <div class="hero-cta">
+        <a
+          href="https://zenodo.org/records/25458506"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-primary"
+          data-i18n="heroZenodoBtn"
+        >
+          📄 Publicación oficial en Zenodo ↗
+        </a>
+        <a href="#calculator" class="btn btn-outline" data-i18n="heroCalcBtn">
+          Ir a la calculadora
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <main class="container">
+    <!-- 2. Clear Definition Cards -->
+    <section aria-labelledby="defs-heading">
+      <h2 id="defs-heading" class="section-title" data-i18n="defsHeading">Definiciones</h2>
+      <p class="section-subtitle" data-i18n="defsSub">
+        Para cualquier número entero positivo n, ambas funciones multiplican n términos consecutivos de la misma paridad.
+      </p>
+      <div class="grid-2">
+        <!-- Interrobang -->
+        <article class="card def-card-odd">
+          <span class="def-badge badge-odd" data-i18n="oddBadge">Impares positivos</span>
+          <h3 data-i18n="oddTitle">Función Interrobang (n‽)</h3>
+          <p data-i18n="oddDesc">
+            Producto de los primeros n números impares positivos:
+          </p>
+          <div class="formula-box">n‽ = 1 × 3 × 5 × … × (2n − 1)</div>
+          <div class="examples-box">
+            3‽ = 1 × 3 × 5 = <strong>15</strong><br />
+            5‽ = 1 × 3 × 5 × 7 × 9 = <strong>945</strong>
+          </div>
+        </article>
+
+        <!-- SubInterrobang -->
+        <article class="card def-card-even">
+          <span class="def-badge badge-even" data-i18n="evenBadge">Pares positivos</span>
+          <h3 data-i18n="evenTitle">Función SubInterrobang (⸘n)</h3>
+          <p data-i18n="evenDesc">
+            Producto de los primeros n números pares positivos:
+          </p>
+          <div class="formula-box">⸘n = 2 × 4 × 6 × … × (2n)</div>
+          <div class="examples-box">
+            ⸘3 = 2 × 4 × 6 = <strong>48</strong><br />
+            ⸘5 = 2 × 4 × 6 × 8 × 10 = <strong>3.840</strong>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3. History of the Interrobang Symbol -->
+    <section aria-labelledby="history-heading">
+      <article class="card history-card">
+        <div class="history-layout">
+          <div class="glyph-showcase" aria-hidden="true">‽</div>
+          <div>
+            <h2 id="history-heading" class="section-title" data-i18n="historyHeading">
+              Historia del símbolo interrobang (‽)
+            </h2>
+            <p data-i18n="historyText1">
+              El símbolo tipográfico <strong>interrobang (‽)</strong> ya existía antes de estas funciones: fue inventado en 1962 por el publicista estadounidense Martin K. Speckter al fusionar el signo de interrogación (?) y el de exclamación (!) en un solo carácter para expresar pregunta y sorpresa al mismo tiempo.
+            </p>
+            <p data-i18n="historyText2" style="margin-bottom: 0;">
+              Benjamín eligió reutilizarlo como notación matemática porque venía pensando en los <strong>factoriales</strong> —que usan el signo <strong>!</strong>— y concibió al Interrobang (n‽) y su forma invertida SubInterrobang (⸘n) como una variante natural de ellos.
+            </p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 4. Interactive Calculator -->
+    <section id="calculator" aria-labelledby="calc-heading">
+      <h2 id="calc-heading" class="section-title" data-i18n="calcHeading">Calculadora interactiva</h2>
+      <p class="section-subtitle" data-i18n="calcSub">
+        Elegí un entero positivo n (del 1 al 10) para ver la multiplicación paso a paso, la razón entre ambas funciones y su producto (2n)!.
+      </p>
+      <div class="card">
+        <div class="calc-controls">
+          <label for="n-input" class="calc-label" data-i18n="calcLabel">Valor de n:</label>
+          <input
+            type="number"
+            id="n-input"
+            class="calc-input"
+            min="1"
+            max="10"
+            value="5"
+            aria-label="Enter n from 1 to 10"
+          />
+          <input
+            type="range"
+            id="n-range"
+            class="calc-range"
+            min="1"
+            max="10"
+            value="5"
+            aria-label="Slider for n from 1 to 10"
+          />
+        </div>
+
+        <div class="calc-results-grid">
+          <div class="result-panel result-odd">
+            <p class="result-title" id="odd-res-title">Interrobang · 5‽</p>
+            <p class="result-value" id="odd-res-value">945</p>
+            <div class="result-steps" id="odd-res-steps">1 × 3 × 5 × 7 × 9</div>
+          </div>
+
+          <div class="result-panel result-even">
+            <p class="result-title" id="even-res-title">SubInterrobang · ⸘5</p>
+            <p class="result-value" id="even-res-value">3.840</p>
+            <div class="result-steps" id="even-res-steps">2 × 4 × 6 × 8 × 10</div>
+          </div>
+        </div>
+
+        <div class="calc-extra">
+          <div class="extra-box">
+            <div class="extra-label" data-i18n="calcRatioLabel">Razón (⸘n / n‽)</div>
+            <div class="extra-value" id="ratio-res-value">4,0635</div>
+          </div>
+          <div class="extra-box">
+            <div class="extra-label" id="prod-res-label">Producto n‽ × ⸘n = (10)!</div>
+            <div class="extra-value" id="prod-res-value">3.628.800</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Comparison Table (n = 1 to 8) -->
+    <section aria-labelledby="table-heading">
+      <h2 id="table-heading" class="section-title" data-i18n="tableHeading">Tabla comparativa (n = 1 a 8)</h2>
+      <p class="section-subtitle" data-i18n="tableSub">
+        Comparación directa de valores y crecimiento relativo entre ambas funciones.
+      </p>
+      <div class="card" style="padding: 16px;">
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th scope="col">n</th>
+                <th scope="col" data-i18n="thOdd">Interrobang (n‽)</th>
+                <th scope="col" data-i18n="thEven">SubInterrobang (⸘n)</th>
+                <th scope="col" data-i18n="thRatio">Razón (⸘n / n‽)</th>
+              </tr>
+            </thead>
+            <tbody id="comparison-tbody">
+              <!-- Populated by JavaScript for proper locale formatting -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Responsive Linear SVG Chart (n = 1 to 5) -->
+    <section aria-labelledby="chart-heading">
+      <h2 id="chart-heading" class="section-title" data-i18n="chartHeading">Gráfico de crecimiento (n = 1 a 5)</h2>
+      <p class="section-subtitle" data-i18n="chartSub">
+        En escala lineal hasta n = 5 se aprecia con claridad que SubInterrobang (⸘n) crece mucho más rápido que Interrobang (n‽).
+      </p>
+      <div class="card chart-card">
+        <svg viewBox="0 0 680 280" role="img" aria-labelledby="svg-chart-title">
+          <title id="svg-chart-title">Linear growth comparison of Interrobang and SubInterrobang from n=1 to n=5</title>
+          <!-- Plot background -->
+          <rect x="74" y="26" width="566" height="202" rx="6" fill="#f8fafc" stroke="#cbd5e1" stroke-width="1"></rect>
+
+          <!-- Horizontal grid lines (0 to 4000, step 1000) -->
+          <line x1="74" y1="228" x2="640" y2="228" stroke="#94a3b8" stroke-width="1.2"></line>
+          <line x1="74" y1="177.5" x2="640" y2="177.5" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"></line>
+          <line x1="74" y1="127" x2="640" y2="127" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"></line>
+          <line x1="74" y1="76.5" x2="640" y2="76.5" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"></line>
+          <line x1="74" y1="26" x2="640" y2="26" stroke="#e2e8f0" stroke-width="1" stroke-dasharray="4 4"></line>
+
+          <!-- Y-axis labels -->
+          <text x="64" y="232" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="end">0</text>
+          <text x="64" y="181.5" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="end" id="ytick-1000">1.000</text>
+          <text x="64" y="131" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="end" id="ytick-2000">2.000</text>
+          <text x="64" y="80.5" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="end" id="ytick-3000">3.000</text>
+          <text x="64" y="30" font-family="sans-serif" font-size="11" fill="#475569" text-anchor="end" id="ytick-4000">4.000</text>
+
+          <!-- X-axis labels (n = 1..5) -->
+          <text x="116" y="252" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">n = 1</text>
+          <text x="236" y="252" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">n = 2</text>
+          <text x="357" y="252" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">n = 3</text>
+          <text x="477" y="252" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">n = 4</text>
+          <text x="598" y="252" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#334155" text-anchor="middle">n = 5</text>
+
+          <!-- SubInterrobang (⸘n): 2, 8, 48, 384, 3840 -->
+          <!-- y = 228 - (val / 4000) * 202 -->
+          <polyline fill="none" stroke="#0f766e" stroke-width="3" points="116,227.9 236,227.6 357,225.6 477,208.6 598,34.1"></polyline>
+          <circle cx="116" cy="227.9" r="4.5" fill="#0f766e"></circle>
+          <circle cx="236" cy="227.6" r="4.5" fill="#0f766e"></circle>
+          <circle cx="357" cy="225.6" r="4.5" fill="#0f766e"></circle>
+          <circle cx="477" cy="208.6" r="4.5" fill="#0f766e"></circle>
+          <circle cx="598" cy="34.1" r="5" fill="#0f766e"></circle>
+
+          <!-- SubInterrobang data point labels -->
+          <text x="116" y="216" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">2</text>
+          <text x="236" y="216" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">8</text>
+          <text x="357" y="214" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">48</text>
+          <text x="477" y="197" font-family="sans-serif" font-size="10.5" font-weight="700" fill="#0f766e" text-anchor="middle">384</text>
+          <text x="598" y="20" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#0f766e" text-anchor="middle" id="lbl-even-5">3.840</text>
+
+          <!-- Interrobang (n‽): 1, 3, 15, 105, 945 -->
+          <polyline fill="none" stroke="#3730a3" stroke-width="3" points="116,227.95 236,227.85 357,227.2 477,222.7 598,180.3"></polyline>
+          <circle cx="116" cy="227.95" r="4.5" fill="#3730a3"></circle>
+          <circle cx="236" cy="227.85" r="4.5" fill="#3730a3"></circle>
+          <circle cx="357" cy="227.2" r="4.5" fill="#3730a3"></circle>
+          <circle cx="477" cy="222.7" r="4.5" fill="#3730a3"></circle>
+          <circle cx="598" cy="180.3" r="5" fill="#3730a3"></circle>
+
+          <!-- Interrobang data point labels -->
+          <text x="477" y="240" font-family="sans-serif" font-size="10" font-weight="700" fill="#3730a3" text-anchor="middle">105</text>
+          <text x="598" y="168" font-family="sans-serif" font-size="11.5" font-weight="700" fill="#3730a3" text-anchor="middle">945</text>
+
+          <!-- Legend -->
+          <rect x="92" y="42" width="190" height="52" rx="8" fill="#ffffff" stroke="#cbd5e1" stroke-width="1"></rect>
+          <line x1="106" y1="60" x2="132" y2="60" stroke="#0f766e" stroke-width="3"></line>
+          <circle cx="119" cy="60" r="3.5" fill="#0f766e"></circle>
+          <text x="142" y="64" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">SubInterrobang (⸘n)</text>
+
+          <line x1="106" y1="80" x2="132" y2="80" stroke="#3730a3" stroke-width="3"></line>
+          <circle cx="119" cy="80" r="3.5" fill="#3730a3"></circle>
+          <text x="142" y="84" font-family="sans-serif" font-size="11.5" font-weight="600" fill="#0f172a">Interrobang (n‽)</text>
+        </svg>
+        <p class="chart-caption" data-i18n="chartCaption">
+          Para n = 5, SubInterrobang alcanza 3.840 frente a 945 de Interrobang: más de cuatro veces mayor.
+        </p>
+      </div>
+    </section>
+
+    <!-- 7. Mathematical Connections -->
+    <section aria-labelledby="conn-heading">
+      <h2 id="conn-heading" class="section-title" data-i18n="connHeading">Conexiones matemáticas</h2>
+      <div class="card">
+        <ul class="conn-list">
+          <li data-i18n="conn1">
+            <strong>Equivalencia con los dobles factoriales:</strong> En matemática clásica, el producto de enteros positivos de la misma paridad se llama doble factorial (<span class="inline-code">!!</span>). Así, <span class="inline-code">n‽ = (2n − 1)!!</span> y <span class="inline-code">⸘n = (2n)!!</span>.
+          </li>
+          <li data-i18n="conn2">
+            <strong>Identidad fundamental con el factorial común:</strong> Al multiplicar los primeros n impares por los primeros n pares obtenemos todos los enteros desde 1 hasta 2n sin omitir ninguno: <span class="inline-code">n‽ × ⸘n = (2n)!</span>.
+          </li>
+          <li data-i18n="conn3">
+            <strong>Fórmulas cerradas:</strong> Como cada factor par es múltiplo de 2, se cumple que <span class="inline-code">⸘n = 2ⁿ × n!</span> y <span class="inline-code">n‽ = (2n)! / (2ⁿ × n!)</span>.
+          </li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <!-- 8. Footer with Suggested Citation -->
+  <footer>
+    <div class="container">
+      <strong data-i18n="citeTitle">Cita sugerida:</strong>
+      <div class="citation-box" id="citation-text">
+        Secreto, B. (2026). Funciones Interrobang y SubInterrobang: ficha de matemática recreativa. Zenodo. https://zenodo.org/records/25458506
+      </div>
+      <div style="margin-bottom: 18px;">
+        <button type="button" class="btn btn-outline btn-sm" id="copy-cite-btn" onclick="copyCitation()" data-i18n="copyCiteBtn">
+          Copiar cita
+        </button>
+        <span class="copy-feedback" id="copy-feedback" data-i18n="copyDone">✓ Copiada</span>
+      </div>
+      <div class="footer-meta">
+        <span data-i18n="footerLeft">© 2026 Benjamín Secreto · Bahía Blanca, Argentina</span>
+        <a
+          href="https://zenodo.org/records/25458506"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="footer-link"
+        >
+          https://zenodo.org/records/25458506
+        </a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // =========================================================================
+    // I18N DICTIONARY (Default: Spanish)
+    // =========================================================================
+    const translations = {
+      es: {
+        docTitle: "Funciones Interrobang (n‽) y SubInterrobang (⸘n) — Benjamín Secreto",
+        brandTitle: "Interrobang & SubInterrobang",
+        navZenodo: "Ver en Zenodo ↗",
+        heroKicker: "Matemática Recreativa · Notación Juvenil",
+        heroTitle: "Funciones Interrobang (n‽) y SubInterrobang (⸘n)",
+        heroAuthor: "Benjamín Secreto · 9 años · Bahía Blanca, Argentina",
+        heroDesc: "Dos notaciones matemáticas creadas por Benjamín Secreto —quien toca el violín y disfruta construir cosas en juegos— para expresar el producto de los primeros n números impares positivos y el producto de los primeros n números pares positivos.",
+        heroZenodoBtn: "📄 Publicación oficial en Zenodo ↗",
+        heroCalcBtn: "Ir a la calculadora",
+        defsHeading: "Definiciones",
+        defsSub: "Para cualquier número entero positivo n, ambas funciones multiplican n términos consecutivos de la misma paridad.",
+        oddBadge: "Impares positivos",
+        oddTitle: "Función Interrobang (n‽)",
+        oddDesc: "Producto de los primeros n números impares positivos:",
+        evenBadge: "Pares positivos",
+        evenTitle: "Función SubInterrobang (⸘n)",
+        evenDesc: "Producto de los primeros n números pares positivos:",
+        historyHeading: "Historia del símbolo interrobang (‽)",
+        historyText1: "El símbolo tipográfico <strong>interrobang (‽)</strong> ya existía antes de estas funciones: fue inventado en 1962 por el publicista estadounidense Martin K. Speckter al fusionar el signo de interrogación (?) y el de exclamación (!) en un solo carácter para expresar pregunta y sorpresa al mismo tiempo.",
+        historyText2: "Benjamín eligió reutilizarlo como notación matemática porque venía pensando en los <strong>factoriales</strong> —que usan el signo <strong>!</strong>— y concibió al Interrobang (n‽) y su forma invertida SubInterrobang (⸘n) como una variante natural de ellos.",
+        calcHeading: "Calculadora interactiva",
+        calcSub: "Elegí un entero positivo n (del 1 al 10) para ver la multiplicación paso a paso, la razón entre ambas funciones y su producto (2n)!.",
+        calcLabel: "Valor de n:",
+        calcRatioLabel: "Razón (⸘n / n‽)",
+        tableHeading: "Tabla comparativa (n = 1 a 8)",
+        tableSub: "Comparación directa de valores y crecimiento relativo entre ambas funciones.",
+        thOdd: "Interrobang (n‽)",
+        thEven: "SubInterrobang (⸘n)",
+        thRatio: "Razón (⸘n / n‽)",
+        chartHeading: "Gráfico de crecimiento (n = 1 a 5)",
+        chartSub: "En escala lineal hasta n = 5 se aprecia con claridad que SubInterrobang (⸘n) crece mucho más rápido que Interrobang (n‽).",
+        chartCaption: "Para n = 5, SubInterrobang alcanza 3.840 frente a 945 de Interrobang: más de cuatro veces mayor.",
+        connHeading: "Conexiones matemáticas",
+        conn1: "<strong>Equivalencia con los dobles factoriales:</strong> En matemática clásica, el producto de enteros positivos de la misma paridad se llama doble factorial (<span class='inline-code'>!!</span>). Así, <span class='inline-code'>n‽ = (2n − 1)!!</span> y <span class='inline-code'>⸘n = (2n)!!</span>.",
+        conn2: "<strong>Identidad fundamental con el factorial común:</strong> Al multiplicar los primeros n impares por los primeros n pares obtenemos todos los enteros desde 1 hasta 2n sin omitir ninguno: <span class='inline-code'>n‽ × ⸘n = (2n)!</span>.",
+        conn3: "<strong>Fórmulas cerradas:</strong> Como cada factor par es múltiplo de 2, se cumple que <span class='inline-code'>⸘n = 2ⁿ × n!</span> y <span class='inline-code'>n‽ = (2n)! / (2ⁿ × n!)</span>.",
+        citeTitle: "Cita sugerida:",
+        citation: "Secreto, B. (2026). Funciones Interrobang y SubInterrobang: ficha de matemática recreativa. Zenodo. https://zenodo.org/records/25458506",
+        copyCiteBtn: "Copiar cita",
+        copyDone: "✓ Copiada",
+        footerLeft: "© 2026 Benjamín Secreto · Bahía Blanca, Argentina",
+        prodLabelPrefix: "Producto n‽ × ⸘n = ",
+        locale: "es-AR"
+      },
+      en: {
+        docTitle: "Interrobang (n‽) and SubInterrobang (⸘n) Functions — Benjamín Secreto",
+        brandTitle: "Interrobang & SubInterrobang",
+        navZenodo: "View on Zenodo ↗",
+        heroKicker: "Recreational Mathematics · Youth Notation",
+        heroTitle: "Interrobang (n‽) and SubInterrobang (⸘n) Functions",
+        heroAuthor: "Benjamín Secreto · 9 years old · Bahía Blanca, Argentina",
+        heroDesc: "Two mathematical notations created by Benjamín Secreto —who plays the violin and enjoys building things in games— to express the product of the first n positive odd integers and the product of the first n positive even integers.",
+        heroZenodoBtn: "📄 Official Zenodo Publication ↗",
+        heroCalcBtn: "Open calculator",
+        defsHeading: "Definitions",
+        defsSub: "For any positive integer n, both functions multiply n consecutive terms of the same parity.",
+        oddBadge: "Positive odd integers",
+        oddTitle: "Interrobang Function (n‽)",
+        oddDesc: "Product of the first n positive odd integers:",
+        evenBadge: "Positive even integers",
+        evenTitle: "SubInterrobang Function (⸘n)",
+        evenDesc: "Product of the first n positive even integers:",
+        historyHeading: "History of the interrobang symbol (‽)",
+        historyText1: "The typographical <strong>interrobang (‽)</strong> symbol already existed before these functions: it was invented in 1962 by American advertising executive Martin K. Speckter by combining the question mark (?) and exclamation point (!) into a single glyph to express surprise and inquiry at the same time.",
+        historyText2: "Benjamín chose to repurpose it as mathematical notation because he had been thinking about <strong>factorials</strong> —which use the <strong>!</strong> sign— and conceived Interrobang (n‽) and its inverted form SubInterrobang (⸘n) as a natural variation of them.",
+        calcHeading: "Interactive Calculator",
+        calcSub: "Choose a positive integer n (from 1 to 10) to see the step-by-step multiplication, the ratio between both functions, and their product (2n)!.",
+        calcLabel: "Value of n:",
+        calcRatioLabel: "Ratio (⸘n / n‽)",
+        tableHeading: "Comparison Table (n = 1 to 8)",
+        tableSub: "Direct comparison of values and relative growth between both functions.",
+        thOdd: "Interrobang (n‽)",
+        thEven: "SubInterrobang (⸘n)",
+        thRatio: "Ratio (⸘n / n‽)",
+        chartHeading: "Growth Chart (n = 1 to 5)",
+        chartSub: "On a linear scale up to n = 5, the faster growth of SubInterrobang (⸘n) compared to Interrobang (n‽) is immediately visible.",
+        chartCaption: "At n = 5, SubInterrobang reaches 3,840 versus 945 for Interrobang: more than four times larger.",
+        connHeading: "Mathematical Connections",
+        conn1: "<strong>Equivalence to double factorials:</strong> In standard mathematics, the product of positive integers of the same parity is known as the double factorial (<span class='inline-code'>!!</span>). Thus, <span class='inline-code'>n‽ = (2n − 1)!!</span> and <span class='inline-code'>⸘n = (2n)!!</span>.",
+        conn2: "<strong>Fundamental factorial identity:</strong> Multiplying the first n odd integers by the first n even integers yields every integer from 1 to 2n without skipping any: <span class='inline-code'>n‽ × ⸘n = (2n)!</span>.",
+        conn3: "<strong>Closed forms:</strong> Because every even factor is a multiple of 2, we have <span class='inline-code'>⸘n = 2ⁿ × n!</span> and <span class='inline-code'>n‽ = (2n)! / (2ⁿ × n!)</span>.",
+        citeTitle: "Suggested citation:",
+        citation: "Secreto, B. (2026). Interrobang and SubInterrobang Functions: Recreational Mathematics Sheet. Zenodo. https://zenodo.org/records/25458506",
+        copyCiteBtn: "Copy citation",
+        copyDone: "✓ Copied",
+        footerLeft: "© 2026 Benjamín Secreto · Bahía Blanca, Argentina",
+        prodLabelPrefix: "Product n‽ × ⸘n = ",
+        locale: "en-US"
+      }
+    };
+
+    let currentLang = "es";
+
+    // =========================================================================
+    // MATH HELPERS (Using BigInt for exact integer precision)
+    // =========================================================================
+    function computeInterrobang(n) {
+      let result = 1n;
+      const steps = [];
+      for (let i = 1; i <= n; i++) {
+        const term = 2 * i - 1;
+        steps.push(term);
+        result *= BigInt(term);
+      }
+      return { result, steps };
+    }
+
+    function computeSubInterrobang(n) {
+      let result = 1n;
+      const steps = [];
+      for (let i = 1; i <= n; i++) {
+        const term = 2 * i;
+        steps.push(term);
+        result *= BigInt(term);
+      }
+      return { result, steps };
+    }
+
+    function formatBigInt(val, locale) {
+      const sep = locale === "es-AR" ? "." : ",";
+      return val.toString().replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+    }
+
+    function formatDecimal(num, decimals, locale) {
+      return new Intl.NumberFormat(locale, {
+        minimumFractionDigits: decimals,
+        maximumFractionDigits: decimals
+      }).format(num);
+    }
+
+    // =========================================================================
+    // UI RENDERERS
+    // =========================================================================
+    function renderTable() {
+      const tbody = document.getElementById("comparison-tbody");
+      const locale = translations[currentLang].locale;
+      let html = "";
+
+      for (let n = 1; n <= 8; n++) {
+        const odd = computeInterrobang(n).result;
+        const even = computeSubInterrobang(n).result;
+        const ratio = Number(even) / Number(odd);
+
+        html += `
+          <tr>
+            <td>${n}</td>
+            <td class="col-odd">${formatBigInt(odd, locale)}</td>
+            <td class="col-even">${formatBigInt(even, locale)}</td>
+            <td class="col-ratio">${formatDecimal(ratio, 2, locale)}</td>
+          </tr>
+        `;
+      }
+      tbody.innerHTML = html;
+    }
+
+    function updateCalculator(rawValue) {
+      const nInput = document.getElementById("n-input");
+      const nRange = document.getElementById("n-range");
+      let n = parseInt(rawValue, 10);
+      if (isNaN(n) || n < 1) n = 1;
+      if (n > 10) n = 10;
+
+      nInput.value = n;
+      nRange.value = n;
+
+      const t = translations[currentLang];
+      const odd = computeInterrobang(n);
+      const even = computeSubInterrobang(n);
+      const prod = odd.result * even.result;
+      const ratio = Number(even.result) / Number(odd.result);
+
+      document.getElementById("odd-res-title").textContent = `Interrobang · ${n}‽`;
+      document.getElementById("odd-res-value").textContent = formatBigInt(odd.result, t.locale);
+      document.getElementById("odd-res-steps").textContent = odd.steps.join(" × ");
+
+      document.getElementById("even-res-title").textContent = `SubInterrobang · ⸘${n}`;
+      document.getElementById("even-res-value").textContent = formatBigInt(even.result, t.locale);
+      document.getElementById("even-res-steps").textContent = even.steps.join(" × ");
+
+      document.getElementById("ratio-res-value").textContent = formatDecimal(ratio, 4, t.locale);
+      document.getElementById("prod-res-label").textContent = `${t.prodLabelPrefix}(${2 * n})!`;
+      document.getElementById("prod-res-value").textContent = formatBigInt(prod, t.locale);
+    }
+
+    function updateChartLabels() {
+      const sep = currentLang === "es" ? "." : ",";
+      document.getElementById("ytick-1000").textContent = `1${sep}000`;
+      document.getElementById("ytick-2000").textContent = `2${sep}000`;
+      document.getElementById("ytick-3000").textContent = `3${sep}000`;
+      document.getElementById("ytick-4000").textContent = `4${sep}000`;
+      document.getElementById("lbl-even-5").textContent = `3${sep}840`;
+    }
+
+    function setLanguage(lang) {
+      currentLang = lang;
+      const t = translations[lang];
+
+      document.documentElement.lang = lang;
+      document.title = t.docTitle;
+
+      document.getElementById("btn-es").classList.toggle("active", lang === "es");
+      document.getElementById("btn-en").classList.toggle("active", lang === "en");
+
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (t[key] !== undefined) {
+          el.innerHTML = t[key];
+        }
+      });
+
+      document.getElementById("citation-text").textContent = t.citation;
+
+      renderTable();
+      updateChartLabels();
+      updateCalculator(document.getElementById("n-input").value);
+    }
+
+    // Clipboard helper using document.execCommand for broad compatibility
+    function copyCitation() {
+      const text = document.getElementById("citation-text").textContent.trim();
+      const textarea = document.createElement("textarea");
+      textarea.value = text;
+      textarea.setAttribute("readonly", "");
+      textarea.style.position = "absolute";
+      textarea.style.left = "-9999px";
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand("copy");
+        const feedback = document.getElementById("copy-feedback");
+        feedback.style.display = "inline";
+        setTimeout(() => {
+          feedback.style.display = "none";
+        }, 2200);
+      } catch (e) {
+        // Silently ignore if copy is blocked by browser policy
+      }
+      document.body.removeChild(textarea);
+    }
+
+    // =========================================================================
+    // INIT
+    // =========================================================================
+    document.getElementById("n-input").addEventListener("input", (e) => {
+      updateCalculator(e.target.value);
+    });
+    document.getElementById("n-range").addEventListener("input", (e) => {
+      updateCalculator(e.target.value);
+    });
+
+    setLanguage("es");
+  </script>
+</body>
+</html>
